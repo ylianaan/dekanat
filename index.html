@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>АИС Деканата</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>АИС «Деканат»</h1>
+    <p>Учёт студентов, успеваемости, приказов и отчётности</p>
+  </header>
+
+  <nav>
+    <button data-section="students" class="active">Студенты и группы</button>
+    <button data-section="grades">Успеваемость</button>
+    <button data-section="orders">Приказы</button>
+    <button data-section="reports">Отчётность</button>
+  </nav>
+
+  <main>
+    <!-- STUDENTS -->
+    <section id="students" class="panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2 id="group-form-title">Новая группа</h2>
+          <form id="group-form">
+            <input type="hidden" id="edit-group-id" value="" />
+            <label>Название группы</label>
+            <input id="group-name" placeholder="И-2-24-01" required />
+            <div class="row">
+              <div>
+                <label>Курс</label>
+                <input id="group-course" type="number" min="1" max="4" value="1" required />
+              </div>
+              <div>
+                <label>Специальность</label>
+                <input id="group-spec" placeholder="09.02.07 ИСП" required />
+              </div>
+            </div>
+            <div class="actions">
+              <button class="primary" type="submit" id="group-submit">Добавить группу</button>
+              <button class="secondary hidden" type="button" id="group-cancel">Отмена</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 id="student-form-title">Новый студент</h2>
+          <form id="student-form">
+            <input type="hidden" id="edit-student-id" value="" />
+            <label>ФИО</label>
+            <input id="student-name" placeholder="Фамилия Имя Отчество" required />
+            <div class="row">
+              <div>
+                <label>Группа</label>
+                <select id="student-group" required></select>
+              </div>
+              <div>
+                <label>Дата рождения</label>
+                <input id="student-birth" type="date" />
+              </div>
+            </div>
+            <label>Статус</label>
+            <select id="student-status">
+              <option value="обучается">обучается</option>
+              <option value="академ. отпуск">академ. отпуск</option>
+              <option value="отчислен">отчислен</option>
+            </select>
+            <div class="actions">
+              <button class="primary" type="submit" id="student-submit">Добавить студента</button>
+              <button class="secondary hidden" type="button" id="student-cancel">Отмена</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Группы</h2>
+          <div id="groups-list"></div>
+        </div>
+        <div class="card">
+          <h2>Студенты</h2>
+          <div class="filter-row">
+            <div>
+              <label>Фильтр по группе</label>
+              <select id="filter-student-group">
+                <option value="">Все группы</option>
+              </select>
+            </div>
+          </div>
+          <div id="students-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRADES -->
+    <section id="grades" class="panel">
+      <div class="card">
+        <h2>Журнал успеваемости</h2>
+        <div class="filter-row">
+          <div>
+            <label>Группа</label>
+            <select id="journal-group"></select>
+          </div>
+          <div>
+            <label>Предмет</label>
+            <select id="journal-subject"></select>
+          </div>
+          <div>
+            <label>Новый предмет</label>
+            <div style="display:flex;gap:8px;">
+              <input id="journal-new-subject" placeholder="Название предмета" />
+              <button type="button" class="secondary" id="btn-add-subject">Добавить</button>
+            </div>
+          </div>
+        </div>
+        <div class="filter-row">
+          <div>
+            <label>Дата занятия</label>
+            <input id="journal-date" type="date" />
+          </div>
+          <div style="flex:2;">
+            <label>&nbsp;</label>
+            <div class="meta">Выберите группу и предмет — появится журнал. Клик по ячейке ставит оценку.</div>
+          </div>
+        </div>
+        <div id="journal-wrap" style="overflow-x:auto; margin-top:12px;"></div>
+      </div>
+
+      <div class="card">
+        <h2>Быстро выставить оценку</h2>
+        <form id="grade-form">
+          <div class="row">
+            <div>
+              <label>Студент</label>
+              <select id="grade-student" required></select>
+            </div>
+            <div>
+              <label>Дисциплина</label>
+              <select id="grade-subject" required></select>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Оценка</label>
+              <select id="grade-value" required>
+                <option value="5">5 (отлично)</option>
+                <option value="4">4 (хорошо)</option>
+                <option value="3">3 (удовл.)</option>
+                <option value="2">2 (неудовл.)</option>
+                <option value="1">зачёт</option>
+                <option value="0">незачёт</option>
+              </select>
+            </div>
+            <div>
+              <label>Дата</label>
+              <input id="grade-date" type="date" required />
+            </div>
+          </div>
+          <div class="actions">
+            <button class="primary" type="submit">Сохранить оценку</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ORDERS -->
+    <section id="orders" class="panel">
+      <div class="card">
+        <h2>Новый приказ</h2>
+        <form id="order-form">
+          <div class="row">
+            <div>
+              <label>Студент</label>
+              <select id="order-student" required></select>
+            </div>
+            <div>
+              <label>Тип приказа</label>
+              <select id="order-type" required>
+                <option value="зачисление">Зачисление</option>
+                <option value="перевод">Перевод</option>
+                <option value="академический отпуск">Академический отпуск</option>
+                <option value="отчисление">Отчисление</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Номер приказа</label>
+              <input id="order-number" placeholder="42-ст" />
+            </div>
+            <div>
+              <label>Дата</label>
+              <input id="order-date" type="date" required />
+            </div>
+          </div>
+          <label>Примечание</label>
+          <input id="order-note" placeholder="Основание / комментарий" />
+          <div class="actions">
+            <button class="primary" type="submit">Оформить приказ</button>
+          </div>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Журнал приказов</h2>
+        <div id="orders-list"></div>
+      </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section id="reports" class="panel">
+      <div class="stats">
+        <div class="stat"><div class="num" id="stat-students">0</div><div class="lbl">Студентов</div></div>
+        <div class="stat"><div class="num" id="stat-groups">0</div><div class="lbl">Групп</div></div>
+        <div class="stat"><div class="num" id="stat-active">0</div><div class="lbl">Обучается</div></div>
+        <div class="stat"><div class="num" id="stat-avg">0</div><div class="lbl">Средний балл</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h2>Контингент по группам</h2>
+          <div id="report-groups"></div>
+        </div>
+        <div class="card">
+          <h2>Успеваемость по дисциплинам</h2>
+          <div id="report-subjects"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Последние приказы</h2>
+        <div id="report-orders"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="hidden"></div>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
